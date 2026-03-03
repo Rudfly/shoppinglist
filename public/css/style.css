@@ -1,0 +1,1107 @@
+/**
+ * Shoppinglist Public Styles
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.sl-body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f5f5f7;
+    min-height: 100vh;
+    color: #1a1a2e;
+    padding-bottom: 80px;
+}
+
+/* App Container */
+.sl-app {
+    max-width: 500px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: #f5f5f7;
+}
+
+/* Header */
+.sl-header {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.85) 0%, rgba(118, 75, 162, 0.85) 100%),
+                url("https://qr-sicherheit.de/wp-content/uploads/2026/01/header_einkaufsliste.png");
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+    padding-top: max(20px, env(safe-area-inset-top));
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.sl-header-simple {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+}
+
+.sl-header-simple .sl-title {
+    flex: 1;
+    font-size: 18px;
+}
+
+.sl-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.sl-title {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.sl-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.sl-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+}
+
+.sl-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.sl-back-link {
+    color: white;
+    text-decoration: none;
+}
+
+.sl-header-right {
+    display: flex;
+    align-items: center;
+}
+
+.sl-diet-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: white;
+}
+
+/* Quick Add */
+.sl-quick-add {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.sl-quick-add input {
+    flex: 1;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-family: inherit;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sl-quick-add input:focus {
+    outline: none;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sl-add-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: white;
+    border: none;
+    font-size: 28px;
+    color: #667eea;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.sl-add-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Person Bar */
+.sl-person-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sl-person-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+.sl-person-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.sl-person-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.sl-person-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Main Content */
+.sl-main {
+    padding: 20px;
+}
+
+.sl-recipes-main {
+    padding-bottom: 100px;
+}
+
+/* Loading */
+.sl-loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6b7280;
+}
+
+.sl-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Category Groups */
+.sl-category-group {
+    margin-bottom: 20px;
+}
+
+.sl-category-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    margin-bottom: 8px;
+}
+
+.sl-category-icon {
+    font-size: 20px;
+}
+
+.sl-category-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    flex: 1;
+}
+
+.sl-category-count {
+    font-size: 12px;
+    color: #9ca3af;
+    background: #e5e7eb;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.sl-category-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Items */
+.sl-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    padding: 14px 16px;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sl-item:active {
+    transform: scale(0.98);
+}
+
+.sl-item-check {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #d1d5db;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sl-item-check:hover {
+    border-color: #667eea;
+}
+
+.sl-item-check.checked {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+.sl-item-check.checked::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    border: 2px solid white;
+    border-top: none;
+    border-right: none;
+    transform: rotate(-45deg);
+    margin-top: -2px;
+}
+
+.sl-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sl-item-name {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.sl-item-meta {
+    display: block;
+    font-size: 13px;
+    color: #9ca3af;
+    margin-top: 2px;
+}
+
+.sl-item-checked {
+    opacity: 0.6;
+}
+
+.sl-item-checked .sl-item-name {
+    text-decoration: line-through;
+    color: #9ca3af;
+}
+
+/* Checked Section */
+.sl-checked-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.sl-checked-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #f3f4f6;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.sl-checked-toggle .sl-chevron {
+    transition: transform 0.2s;
+}
+
+.sl-checked-toggle.open .sl-chevron {
+    transform: rotate(180deg);
+}
+
+.sl-checked-items {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sl-delete-checked-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: #fee2e2;
+    border: none;
+    border-radius: 10px;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+}
+
+.sl-delete-checked-btn:hover {
+    background: #fecaca;
+}
+
+/* Empty State */
+.sl-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.sl-empty-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.sl-empty-state h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.sl-empty-state p {
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* Bottom Nav */
+.sl-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    z-index: 100;
+}
+
+.sl-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #9ca3af;
+    font-size: 12px;
+    transition: all 0.2s;
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.sl-nav-item svg {
+    margin-bottom: 4px;
+}
+
+.sl-nav-item.active {
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.sl-nav-item:hover:not(.active) {
+    color: #6b7280;
+}
+
+/* Drawer */
+.sl-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: 200;
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sl-drawer.open {
+    transform: translateY(0);
+}
+
+.sl-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sl-drawer-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.sl-drawer-close {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: #f3f4f6;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+.sl-activity-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.sl-activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.sl-activity-item:last-child {
+    border-bottom: none;
+}
+
+.sl-activity-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.sl-activity-icon.add {
+    background: #d1fae5;
+}
+
+.sl-activity-icon.check {
+    background: #dbeafe;
+}
+
+.sl-activity-icon.delete {
+    background: #fee2e2;
+}
+
+.sl-activity-content {
+    flex: 1;
+}
+
+.sl-activity-text {
+    font-size: 14px;
+    color: #374151;
+}
+
+.sl-activity-text strong {
+    font-weight: 600;
+}
+
+.sl-activity-time {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 2px;
+}
+
+/* Modal */
+.sl-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 300;
+}
+
+.sl-modal.open {
+    display: flex;
+}
+
+.sl-modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    width: 100%;
+    max-width: 380px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.sl-modal-content h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.sl-share-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.sl-share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.2s;
+}
+
+.sl-share-btn:hover {
+    transform: scale(1.02);
+}
+
+.sl-share-whatsapp {
+    background: #25d366;
+    color: white;
+}
+
+.sl-share-copy {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.sl-modal-close {
+    width: 100%;
+    padding: 14px;
+    background: none;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Add Modal Form */
+.sl-add-modal-content {
+    max-width: 420px;
+}
+
+.sl-form-group {
+    margin-bottom: 16px;
+}
+
+.sl-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.sl-form-group input,
+.sl-form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.sl-form-group input:focus,
+.sl-form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.sl-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.sl-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.sl-btn-primary,
+.sl-btn-secondary {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+}
+
+.sl-btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.sl-btn-secondary {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+/* Recipe Cards */
+.sl-recipes-date {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.sl-recipe-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.sl-recipe-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.sl-recipe-meal-icon {
+    font-size: 20px;
+}
+
+.sl-recipe-meal-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #667eea;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sl-recipe-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.sl-recipe-description {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.sl-recipe-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.sl-recipe-time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.sl-recipe-link {
+    font-size: 13px;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.sl-recipe-ingredients {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
+}
+
+.sl-recipe-ingredients h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 10px;
+}
+
+.sl-recipe-ingredients ul {
+    list-style: none;
+}
+
+.sl-recipe-ingredients li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #4b5563;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.sl-recipe-ingredients li:last-child {
+    border-bottom: none;
+}
+
+.sl-add-ingredient {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f3f4f6;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #667eea;
+    transition: all 0.2s;
+}
+
+.sl-add-ingredient:hover {
+    background: #667eea;
+    color: white;
+}
+
+.sl-recipe-empty {
+    color: #9ca3af;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px;
+}
+
+.sl-refresh-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #667eea;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    margin-top: 10px;
+}
+
+.sl-refresh-btn:hover {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
+}
+
+/* Toast */
+.sl-toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1f2937;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 400;
+    max-width: 90%;
+    text-align: center;
+}
+
+.sl-toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* Demo Banner */
+.sl-demo-banner {
+    background: #fef3c7;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #92400e;
+}
+
+.sl-demo-banner a {
+    color: #92400e;
+    font-weight: 600;
+}
+
+/* Deals/Angebote Page */
+.sl-deals-main {
+    padding-bottom: 100px;
+}
+
+.sl-deals-date {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.sl-plz-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: white;
+}
+
+/* Deals Setup/Empty States */
+.sl-deals-setup,
+.sl-deals-empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.sl-deals-setup .sl-setup-icon,
+.sl-deals-empty .sl-empty-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.sl-deals-setup h2,
+.sl-deals-empty h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1f2937;
+}
+
+.sl-deals-setup p,
+.sl-deals-empty p {
+    color: #6b7280;
+    font-size: 15px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.sl-deals-setup .sl-btn-primary {
+    display: inline-block;
+    padding: 14px 28px;
+    text-decoration: none;
+}
+
+/* Deal Store Section */
+.sl-deal-store-section {
+    margin-bottom: 24px;
+}
+
+.sl-deal-store-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    margin-bottom: 12px;
+}
+
+.sl-store-icon {
+    font-size: 24px;
+}
+
+.sl-store-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* Deals Grid */
+.sl-deals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 400px) {
+    .sl-deals-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Deal Card */
+.sl-deal-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sl-deal-card:active {
+    transform: scale(0.98);
+}
+
+.sl-deal-image {
+    width: 100%;
+    height: 120px;
+    background: #f3f4f6;
+    overflow: hidden;
+}
+
+.sl-deal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sl-deal-content {
+    padding: 12px;
+}
+
+.sl-deal-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 4px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.sl-deal-description {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.sl-deal-price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.sl-deal-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #dc2626;
+}
+
+.sl-deal-old-price {
+    font-size: 13px;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.sl-deal-discount {
+    font-size: 11px;
+    font-weight: 600;
+    background: #dc2626;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.sl-deal-actions {
+    display: flex;
+}
+
+.sl-add-deal-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px;
+    background: #f3f4f6;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #667eea;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.sl-add-deal-item:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .sl-app {
+        border-radius: 0;
+    }
+}
